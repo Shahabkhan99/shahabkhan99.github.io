@@ -1,4 +1,17 @@
 {
+  "cert-155": {
+    "title": "Marketing Design with Easil",
+    "issuer": "Coursera",
+    "date": "Issued Dec 2026",
+    "image": "assets/img/certificates/Marketing Design with Easil.jpg",
+    "category": "filter-data",
+    "details": [
+      "Easil is a free, user-friendly platform which allows you to create informative and eye catching designs to market your products, events, or services.",
+      "Known for their “drag-and-drop” features, Easil gives you the ability to truly customize each of your ads to meet your marketing needs.",
+      "Easil has a library of free templates available to use, which makes creating ads and marketing campaigns a breeze.",
+      "With social media’s heavy influence and presence in today’s society, it is important to create a strong social media presence when advertising your company."
+  ]
+},
   "cert-154": {
     "title": "AI Skills Fest 2026",
     "issuer": "Microsoft",
