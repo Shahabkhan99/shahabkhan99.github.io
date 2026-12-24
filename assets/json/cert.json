@@ -1,4 +1,37 @@
 {
+    "cert-155": {
+    "title": "BBA (Honours) in Marketing & Finance",
+    "issuer": "Preston University, Kohat, Pakistan",
+    "date": "Issued Aug 2008",
+    "image": "assets/img/certificates/preston-logo.jpg",
+    "category": "filter-education",
+    "details": [
+      "Completed a four-year honours degree specializing in both Marketing and Finance.",
+      "Built a strong academic foundation in corporate finance, strategic marketing, and business operations."
+    ]
+  },
+  "cert-156": {
+    "title": "MBA in Human Resources & Organizational Psychology",
+    "issuer": "Universidad Católica de Murcia (UCAM), Spain",
+    "date": "Issued Dec 2023",
+    "image": "assets/img/certificates/ucam-logo.jpg",
+    "category": "filter-education",
+    "details": [
+      "Earned a Master of Business Administration focusing on Human Resources and Organizational Psychology.",
+      "Developed advanced expertise in talent management, workplace behavior, and organizational leadership."
+    ]
+  },
+  "cert-157": {
+    "title": "Doctorate of Business Administration (DBA)",
+    "issuer": "Universidad Católica de Murcia (UCAM), Spain",
+    "date": "Issued Dec 2026",
+    "image": "assets/img/certificates/ucam-logo.jpg",
+    "category": "filter-education",
+    "details": [
+      "Completed the Doctorate of Business Administration, focusing on applied executive research and strategic management.",
+      "Demonstrated doctoral-level proficiency in solving complex organizational and business leadership challenges."
+    ]
+  },
   "cert-155": {
     "title": "Marketing Design with Easil",
     "issuer": "Coursera",
