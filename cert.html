@@ -156,9 +156,18 @@
   <main class="main">
     <section id="certifications" class="portfolio section">
       <div class="container section-title" data-aos="fade-up">
-        <h2>Professional Certifications</h2>
-        <p>A comprehensive log of all micro-credentials, executive banking frameworks, and technical tracks.</p>
-      </div>
+  <h2>Professional Certifications</h2>
+  <p>A comprehensive log of all micro-credentials, executive banking frameworks, and technical tracks.</p>
+  
+  <!-- Auto Certificate Counter -->
+  <div class="mt-3">
+    <span class="badge rounded-pill px-3 py-2 fs-6 fw-normal" style="background-color: #1a1e2d; border: 1px solid #2a2e40; color: #cbd5e1;">
+      <i class="bi bi-award-fill text-info me-2"></i>
+      Showing <strong id="visible-cert-count" class="text-white">0</strong> of <strong id="total-cert-count" class="text-white">0</strong> Credentials
+    </span>
+  </div>
+</div>
+
 
       <div class="container" data-aos="fade-up" data-aos-delay="100">
         <div class="isotope-layout" data-default-filter="*" data-layout="fitRows" data-sort="original-order">
@@ -336,93 +345,85 @@
           return response.json();
         })
         .then(data => {
-          certData = data;
-          let htmlContent = '';
+  certData = data;
+  let htmlContent = '';
 
-          // 2. Loop through JSON and build the HTML cards
-          Object.entries(certData).forEach(([certId, cert]) => {
-            htmlContent += `
-              <div class="col-xl-4 col-lg-6 portfolio-item isotope-item ${cert.category}">
-                <div class="portfolio-wrapper shadow-sm" data-bs-toggle="modal" data-bs-target="#dynamicCertModal" data-cert-id="${certId}">
-                  <div class="portfolio-image">
-                    <img src="${cert.image}" alt="${cert.issuer}" class="img-fluid" loading="lazy" onerror="this.src='assets/img/certificates/default.webp'">
-                  </div>
-                  <div class="portfolio-content">
-                    <span class="project-type text-info small fw-bold">${cert.issuer}</span>
-                    <h3>${cert.title}</h3>
-                    <p>${cert.date}</p>
-                    <p class="text-info small mt-auto mb-0"><i class="bi bi-plus-circle me-1"></i> Click to view details</p>
-                  </div>
-                </div>
-              </div>
-            `;
-          });
+  const certsArray = Object.entries(certData);
+  const totalCount = certsArray.length;
 
-          // 3. Inject the built HTML into the page
-          wrapper.innerHTML = htmlContent;
+  // Update total counter immediately
+  const totalEl = document.getElementById('total-cert-count');
+  const visibleEl = document.getElementById('visible-cert-count');
+  if (totalEl) totalEl.textContent = totalCount;
+  if (visibleEl) visibleEl.textContent = totalCount;
 
-          // 4. Initialize Isotope Grid Filtering AFTER elements are in the DOM
-          let isotopeContainer = document.querySelector('.isotope-container');
-          
-          imagesLoaded(isotopeContainer, function() {
-            let initIsotope = new Isotope(isotopeContainer, {
-              itemSelector: '.isotope-item',
-              layoutMode: 'fitRows',
-              filter: '*'
-            });
+  // 2. Loop through JSON and build the HTML cards
+  certsArray.forEach(([certId, cert]) => {
+    htmlContent += `
+      <div class="col-xl-4 col-lg-6 portfolio-item isotope-item ${cert.category}">
+        <div class="portfolio-wrapper shadow-sm" data-bs-toggle="modal" data-bs-target="#dynamicCertModal" data-cert-id="${certId}">
+          <div class="portfolio-image">
+            <img src="${cert.image}" alt="${cert.issuer}" class="img-fluid" loading="lazy" onerror="this.src='assets/img/certificates/default.webp'">
+          </div>
+          <div class="portfolio-content">
+            <span class="project-type text-info small fw-bold">${cert.issuer}</span>
+            <h3>${cert.title}</h3>
+            <p>${cert.date}</p>
+            <p class="text-info small mt-auto mb-0"><i class="bi bi-plus-circle me-1"></i> Click to view details</p>
+          </div>
+        </div>
+      </div>
+    `;
+  });
 
-            let filters = document.querySelectorAll('.portfolio-filters li');
-            filters.forEach(function(filter) {
-              filter.addEventListener('click', function() {
-                filters.forEach(function(el) {
-                  el.classList.remove('filter-active');
-                });
-                this.classList.add('filter-active');
-                
-                initIsotope.arrange({
-                  filter: this.getAttribute('data-filter')
-                });
-              });
-            });
-          });
+  // 3. Inject the built HTML into the page
+  wrapper.innerHTML = htmlContent;
 
-          // 5. Attach click listeners for the Modal Popups
-          attachModalListeners();
-        })
-        .catch(error => {
-          console.error('Error Loading JSON:', error);
-          wrapper.innerHTML = `<div class="col-12 text-center text-white-50"><p>Database connection failed. Please ensure you are on a live server.</p></div>`;
-        });
+  // 4. Add individual counts to each filter button (e.g., "Education (5)")
+  const filters = document.querySelectorAll('.portfolio-filters li');
+  filters.forEach(filter => {
+    const selector = filter.getAttribute('data-filter');
+    const count = selector === '*'
+      ? totalCount
+      : wrapper.querySelectorAll(selector).length;
+    filter.insertAdjacentHTML('beforeend', ` <span class="opacity-75 small">(${count})</span>`);
+  });
 
-      function attachModalListeners() {
-        const cards = document.querySelectorAll('.portfolio-wrapper[data-cert-id]');
-        
-        cards.forEach(card => {
-          card.addEventListener('click', function () {
-            const certId = this.getAttribute('data-cert-id'); 
-            const modalTitle = document.getElementById('dynamicCertModalLabel');
-            const modalBody = document.getElementById('dynamicCertModalBody');
-
-            if (certData[certId]) {
-              const cert = certData[certId];
-              modalTitle.textContent = cert.title;
-              
-              let modalHtml = `<h6 class="text-info fw-bold mb-3">${cert.issuer}</h6>`;
-              modalHtml += `<p class="text-white-50 small mb-4"><i class="bi bi-patch-check-fill text-success me-2"></i> ${cert.date}</p>`;
-              
-              if (cert.details && cert.details.length > 0) {
-                modalHtml += `<ul class="small mb-0" style="color: #cbd5e1; line-height: 1.8;">`;
-                cert.details.forEach(bullet => {
-                  modalHtml += `<li>${bullet}</li>`;
-                });
-                modalHtml += `</ul>`;
-              }
-              modalBody.innerHTML = modalHtml;
-            }
-          });
-        });
-      }
+  // 5. Initialize Isotope Grid Filtering AFTER elements are in the DOM
+  let isotopeContainer = document.querySelector('.isotope-container');
+  
+  imagesLoaded(isotopeContainer, function() {
+    let initIsotope = new Isotope(isotopeContainer, {
+      itemSelector: '.isotope-item',
+      layoutMode: 'fitRows',
+      filter: '*'
     });
+
+    filters.forEach(function(filter) {
+      filter.addEventListener('click', function() {
+        filters.forEach(function(el) {
+          el.classList.remove('filter-active');
+        });
+        this.classList.add('filter-active');
+
+        const filterValue = this.getAttribute('data-filter');
+        initIsotope.arrange({ filter: filterValue });
+
+        // Update the visible count when filtering
+        if (visibleEl) {
+          const filteredCount = filterValue === '*'
+            ? totalCount
+            : wrapper.querySelectorAll(filterValue).length;
+          visibleEl.textContent = filteredCount;
+        }
+      });
+    });
+  });
+
+  // 6. Attach click listeners for the Modal Popups
+  attachModalListeners();
+})
+
   </script>
 
 </body>
