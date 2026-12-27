@@ -1,4 +1,14 @@
 {
+   "cert-161": {
+    "title": "Public Speaking with Canva",
+    "issuer": "Coursera",
+    "date": "Issued Dec 2026",
+    "image": "assets/img/certificates/coursera.png",
+    "category": "filter-data",
+    "details": [
+      "How to structure and visually organize a public speech using Canva. You will explore public speaking models and techniques and use Canva’s design tools and templates to create visual materials that support a clear and effective presentation. You will learn how public speaking can be used across different formats and contexts, including presenting ideas or projects, pitching to clients, and delivering presentations using digital and multimedia tools. These skills can be applied in academic, professional, and other presentation environments. By the end of the project, you will have created a structured presentation in Canva and developed a better understanding of how speech structure and visual design can support effective public speaking. This project is intended for learners who are familiar with Canva and want to strengthen their public speaking and presentation skills."
+    ]
+  },
     "cert-161": {
     "title": "Business Analysis & Process Management",
     "issuer": "Coursera",
@@ -6,7 +16,7 @@
     "image": "assets/img/certificates/coursera.png",
     "category": "filter-data",
     "details": [
-      "analyze business processes and find solutions to existing business problems; define your business processes, their objectives and how they flow within the organizational context; identify the different process stakeholders and their roles in your business processes; and evaluate the current business from a process view, break down the problems, and find an applicable business solution."
+      "Analyze business processes and find solutions to existing business problems; define your business processes, their objectives and how they flow within the organizational context; identify the different process stakeholders and their roles in your business processes; and evaluate the current business from a process view, break down the problems, and find an applicable business solution."
     ]
   },
     "cert-160": {
@@ -16,7 +26,7 @@
     "image": "assets/img/certificates/coursera.png",
     "category": "filter-data",
     "details": [
-      "how to use the tool to better collaborate and communicate with your team. Whether you’re assigning tasks, pushing out important information, scheduling meetings, or working through a to do list, ClickUp can help you keep track of it all.",
+      "How to use the tool to better collaborate and communicate with your team. Whether you’re assigning tasks, pushing out important information, scheduling meetings, or working through a to do list, ClickUp can help you keep track of it all.",
       "ClickUp is a free, cloud-based program that helps to improve both your productivity and your budget. ClickUp helps to make both individuals and groups more productive in their work by consolidating tasks, documents, goals, and communication into one, all inclusive platform."
     ]
   },
@@ -27,7 +37,7 @@
     "image": "assets/img/certificates/coursera.png",
     "category": "filter-data",
     "details": [
-      "create a website, select and modify the main features such as a color scheme, a logo or a menu, add pages and create articles. WordPress is an easy and free platform that provides all the tools you need to create an organized and visually appealing product while offering potential added customization and tools at a low price. Everything for your website is available on this platform!"
+      "Create a website, select and modify the main features such as a color scheme, a logo or a menu, add pages and create articles. WordPress is an easy and free platform that provides all the tools you need to create an organized and visually appealing product while offering potential added customization and tools at a low price. Everything for your website is available on this platform!"
     ]
   },  
   "cert-158": {
