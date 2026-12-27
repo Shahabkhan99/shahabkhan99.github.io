@@ -262,6 +262,16 @@
       "Trained in strict risk-assessment modeling for evaluating corporate creditworthiness.",
       "Gained deep understanding of operational compliance required before issuing financial facilities."
     ]
+},
+    "cert-137": {
+    "title": "Stock Valuation with Dividend Discount Model",
+    "issuer": "Coursera",
+    "date": "Issued Dec 2026",
+    "image": "assets/img/certificates/coursera.png",
+    "category": "filter-data",
+    "details": [
+      "how to find dividend growth rate and cost of equity, and use that to find the fair price of a share. This will teach you how to value stocks using Dividend Discount Model (DDM) - one of the most common methods equity research analysts use to value stocks."
+    ]
   },
   "cert-136": {
     "title": "Business Process Reengineering",
