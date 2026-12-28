@@ -4,10 +4,16 @@ async function loadComponent(placeholderId, filePath) {
 
   try {
     const response = await fetch(filePath);
-    if (!response.ok) throw new Error(`Failed to load ${filePath}`);
-    container.outerHTML = await response.text();
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status} — Could not find ${filePath}`);
+    }
+    container.innerHTML = await response.text();
   } catch (error) {
-    console.error(error);
+    console.error(`Error loading ${filePath}:`, error);
+    container.innerHTML = `<div style="padding:10px;background:#ffe0e0;color:#900;font-family:sans-serif;text-align:center;">
+      Failed to load <strong>${filePath}</strong>. (${error.message})<br>
+      <small>Note: fetch() does not work on file:// URLs. Use Live Server or a web host.</small>
+    </div>`;
   }
 }
 
@@ -38,7 +44,7 @@ function initNavEvents() {
     }, true);
   });
 
-  // Highlight active link based on current page filename
+  // Highlight active link
   const currentPage = window.location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('#navmenu a').forEach(link => {
     const href = link.getAttribute('href');
@@ -54,7 +60,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     loadComponent('footer-placeholder', 'footer.html')
   ]);
 
-  // Set copyright year after footer is injected
   const yearEl = document.getElementById('year');
   if (yearEl) {
     yearEl.textContent = new Date().getFullYear();
