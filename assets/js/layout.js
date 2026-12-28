@@ -88,4 +88,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   initNavEvents();
+  initThemeSwitcher(); // <-- add this line
 });
