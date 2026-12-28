@@ -28,6 +28,28 @@ function initNavEvents() {
     });
   }
 
+  function initThemeSwitcher() {
+  // 1. Apply the saved theme on page load (default to 'dark' if none saved)
+  const savedTheme = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.body.setAttribute('data-theme', savedTheme);
+
+  // 2. Listen for clicks on any .theme-option anywhere on the page
+  document.addEventListener('click', (e) => {
+    const option = e.target.closest('.theme-option');
+    if (!option) return;
+
+    e.preventDefault();
+    const selectedTheme = option.getAttribute('data-set-theme');
+    if (!selectedTheme) return;
+
+    document.documentElement.setAttribute('data-theme', selectedTheme);
+    document.body.setAttribute('data-theme', selectedTheme);
+    localStorage.setItem('theme', selectedTheme);
+  });
+}
+
+
   // Mobile dropdown override
   const dropdownLinks = document.querySelectorAll('.navmenu .dropdown > a');
   dropdownLinks.forEach(link => {
