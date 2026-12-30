@@ -1,4 +1,14 @@
 {
+    "cert-164": {
+    "title": " AWS S3 Basics",
+    "issuer": "Coursera",
+    "date": "Issued Dec 2026",
+    "image": "assets/img/certificates/coursera.png",
+    "category": "filter-data",
+    "details": [
+      "AWS S3 and its features like Encryption, Versioning, Static Website Hosting and Life cycle management. S3 stands for Simple Storage Service, it is a object-based storage service which AWS provides. S3 can also be used to host a static website. By the end of this project you will create S3 bucket and will be able upload content to the bucket. You will also enable Encryption, Versioning for S3 Bucket, Static website hosting and will create Lifecycle management rule for objects in S3 Bucket. After completing this training you will have good understanding of about AWS S3 and its features. Please note: You will need an AWS account to complete this project. All the resources used in this project come under AWS free-tier."
+    ]
+  },   
    "cert-163": {
     "title": "Search Engine Optimization (SEO) with Squarespace",
     "issuer": "Coursera",
